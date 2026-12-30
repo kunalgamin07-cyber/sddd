@@ -1,0 +1,609 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Share your devotee details with Shree Dattatreya Durgambika Devasthana to receive updates on upcoming temple events, poojas, festivals, and announcements.">
+    <title>Devotees Details | Shree Dattatreya Durgambika Devasthana</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="/download.png" type="image/png">
+    <link rel="apple-touch-icon" href="/download.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Tangerine:wght@700&display=swap');
+
+        .font-tangerine {
+            font-family: 'Tangerine', cursive;
+        }
+
+        .font-poppins {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .temple-banner {
+            background: linear-gradient(135deg, #800000 0%, #b45309 60%, #d97706 100%);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.2);
+        }
+
+        .form-input.invalid {
+            border-color: #dc2626;
+            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
+        }
+
+        @keyframes popIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-pop-in {
+            animation: popIn 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        @keyframes fadeSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeSlideUp 0.5s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="font-poppins bg-amber-50/40 min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center gap-3">
+            <a href="https://www.sdddevasthana.org" class="flex items-center min-w-0">
+                <img src="https://github.com/SDDD1964/website/blob/main/file.jpg?raw=true" alt="Temple Logo" class="h-14 w-14 md:h-16 md:w-16 mr-3 shrink-0">
+                <div class="min-w-0">
+                    <h1 class="text-base md:text-2xl font-bold text-gray-800 leading-tight">Shree Kshetra Asalpha</h1>
+                    <h2 class="text-sm md:text-xl font-bold text-gray-800 leading-tight truncate">Shree Dattatreya Durgambika Devasthana</h2>
+                    <p class="text-[11px] md:text-xs text-gray-600 hidden sm:block">Shree Dattatreya Durgambika Marg, Subhash Nagar, Asalpha, Ghatkopar (West), Mumbai - 400084</p>
+                </div>
+            </a>
+            <a href="https://www.sdddevasthana.org" class="inline-flex items-center gap-2 bg-gray-100 hover:bg-amber-100 text-gray-800 hover:text-amber-800 font-medium text-xs md:text-sm px-3 md:px-4 py-2 rounded-full border border-gray-200 transition duration-300 shrink-0">
+                <i class="fas fa-home"></i>
+                <span>Home</span>
+            </a>
+        </div>
+    </header>
+
+    <!-- Banner -->
+    <section class="temple-banner text-white py-10 md:py-12 px-4">
+        <div class="container mx-auto max-w-3xl text-center">
+            <p class="font-tangerine text-3xl md:text-5xl text-amber-100 mb-2">Shree Dattatreya Durgambika Namaha</p>
+            <h2 class="text-2xl md:text-4xl font-bold mb-3">Devotees Details</h2>
+            <p class="text-amber-50 text-sm md:text-base max-w-2xl mx-auto">
+                Share your details with the Devasthana to stay updated about upcoming temple events, special poojas, festivals, Annadana Seva, and all other temple announcements.
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="flex-grow container mx-auto px-4 py-10 md:py-12">
+        <div class="max-w-2xl mx-auto">
+
+            <!-- Form Card -->
+            <div id="form-card" class="bg-white rounded-2xl shadow-xl border border-amber-100 overflow-hidden animate-fade-up">
+                <div class="bg-amber-50 border-b border-amber-100 px-6 md:px-8 py-5 flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-3">
+                        <div class="bg-amber-500 text-white w-10 h-10 rounded-full flex items-center justify-center shadow-sm">
+                            <i class="fas fa-hands-praying"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg md:text-xl font-bold text-gray-800">Devotee Registration Form</h3>
+                            <p class="text-xs text-gray-600">Fields marked with <span class="text-red-600 font-semibold">*</span> are mandatory</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Error Banner -->
+                <div id="error-banner" class="hidden mx-6 md:mx-8 mt-6 bg-red-50 border-l-4 border-red-500 text-red-800 p-4 rounded-r-lg text-sm" role="alert">
+                    <div class="flex items-start gap-3">
+                        <i class="fas fa-exclamation-circle text-red-500 mt-0.5 text-base"></i>
+                        <div>
+                            <p class="font-semibold">Unable to submit details</p>
+                            <p id="error-message" class="mt-1">Please check your internet connection and try again.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form id="devotee-form" novalidate class="p-6 md:p-8 space-y-6">
+                    <!-- Name (Required) -->
+                    <div>
+                        <label for="name" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Full Name <span class="text-red-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600 pointer-events-none">
+                                <i class="fas fa-user"></i>
+                            </span>
+                            <input
+                                type="text"
+                                id="name"
+                                name="name"
+                                required
+                                autocomplete="name"
+                                placeholder="Enter your full name"
+                                class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition"
+                            >
+                        </div>
+                        <p id="name-error" class="hidden text-xs text-red-600 mt-1.5"></p>
+                    </div>
+
+                    <!-- Contact No. (Required) -->
+                    <div>
+                        <label for="contactNo" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Contact No. <span class="text-red-600">*</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600 pointer-events-none">
+                                <i class="fas fa-phone-alt"></i>
+                            </span>
+                            <input
+                                type="tel"
+                                id="contactNo"
+                                name="contactNo"
+                                required
+                                autocomplete="tel"
+                                inputmode="tel"
+                                placeholder="e.g. 9876543210"
+                                class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition"
+                            >
+                        </div>
+                        <p id="contactNo-error" class="hidden text-xs text-red-600 mt-1.5"></p>
+                    </div>
+
+                    <!-- WhatsApp No. (Required) -->
+                    <div>
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <label for="whatsappNo" class="block text-sm font-semibold text-gray-700">
+                                WhatsApp No. <span class="text-red-600">*</span>
+                            </label>
+                            <label class="inline-flex items-center gap-2 text-xs text-amber-800 cursor-pointer select-none">
+                                <input type="checkbox" id="sameAsContact" class="rounded border-gray-300 text-amber-600 focus:ring-amber-500 h-4 w-4">
+                                <span>Same as Contact No.</span>
+                            </label>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-green-600 pointer-events-none">
+                                <i class="fab fa-whatsapp text-lg"></i>
+                            </span>
+                            <input
+                                type="tel"
+                                id="whatsappNo"
+                                name="whatsappNo"
+                                required
+                                inputmode="tel"
+                                placeholder="e.g. 9876543210"
+                                class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition"
+                            >
+                        </div>
+                        <p class="text-[11px] text-gray-500 mt-1">Event updates and temple notices will be shared on this WhatsApp number.</p>
+                        <p id="whatsappNo-error" class="hidden text-xs text-red-600 mt-1"></p>
+                    </div>
+
+                    <!-- Address (Optional) -->
+                    <div>
+                        <label for="address" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                            Address <span class="text-gray-400 font-normal text-xs">(Optional)</span>
+                        </label>
+                        <div class="relative">
+                            <span class="absolute top-3.5 left-0 pl-3.5 flex items-start text-amber-600 pointer-events-none">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </span>
+                            <textarea
+                                id="address"
+                                name="address"
+                                rows="3"
+                                autocomplete="street-address"
+                                placeholder="House/Flat No., Building, Area, City, Pincode"
+                                class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition resize-y"
+                            ></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Email & Date of Birth Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Email (Optional) -->
+                        <div>
+                            <label for="email" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                                Email <span class="text-gray-400 font-normal text-xs">(Optional)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600 pointer-events-none">
+                                    <i class="fas fa-envelope"></i>
+                                </span>
+                                <input
+                                    type="email"
+                                    id="email"
+                                    name="email"
+                                    autocomplete="email"
+                                    placeholder="example@email.com"
+                                    class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition"
+                                >
+                            </div>
+                            <p id="email-error" class="hidden text-xs text-red-600 mt-1.5"></p>
+                        </div>
+
+                        <!-- Date of Birth (Optional) -->
+                        <div>
+                            <label for="dob" class="block text-sm font-semibold text-gray-700 mb-1.5">
+                                Date of Birth <span class="text-gray-400 font-normal text-xs">(Optional)</span>
+                            </label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-amber-600 pointer-events-none">
+                                    <i class="fas fa-calendar-day"></i>
+                                </span>
+                                <input
+                                    type="date"
+                                    id="dob"
+                                    name="dob"
+                                    autocomplete="bday"
+                                    class="form-input w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg text-gray-800 text-sm md:text-base transition"
+                                >
+                            </div>
+                            <p id="dob-error" class="hidden text-xs text-red-600 mt-1.5"></p>
+                        </div>
+                    </div>
+
+                    <!-- Privacy Note -->
+                    <div class="bg-amber-50 border-l-4 border-amber-500 p-4 rounded-r-lg text-xs md:text-sm text-amber-900">
+                        <i class="fas fa-shield-alt mr-2 text-amber-600"></i>
+                        Your details will only be used by Shree Dattatreya Durgambika Devasthana to share updates about upcoming events, poojas, festivals, and temple information.
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="pt-2">
+                        <button
+                            type="submit"
+                            id="submit-btn"
+                            class="w-full bg-amber-500 hover:bg-amber-600 active:bg-amber-700 text-white font-bold text-base py-3.5 px-6 rounded-xl shadow-md hover:shadow-lg transition duration-300 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                        >
+                            <i id="submit-icon" class="fas fa-paper-plane"></i>
+                            <span id="submit-text">Submit Details</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Details Submitted Interface -->
+            <div id="success-card" class="hidden bg-white rounded-2xl shadow-xl border border-green-100 overflow-hidden text-center p-8 md:p-12 animate-fade-up" role="status" aria-live="polite">
+                <div class="animate-pop-in mx-auto w-20 h-20 md:w-24 md:h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 shadow-inner">
+                    <i class="fas fa-check text-green-600 text-4xl md:text-5xl"></i>
+                </div>
+
+                <h3 class="text-2xl md:text-3xl font-bold text-gray-800 mb-2">Details Submitted!</h3>
+                <p id="thank-you-message" class="text-amber-700 font-semibold text-base md:text-lg mb-4"></p>
+                <p class="text-gray-600 text-sm md:text-base max-w-lg mx-auto mb-8">
+                    Thank you for registering with <span class="font-semibold text-gray-800">Shree Dattatreya Durgambika Devasthana</span>. You will now receive details about upcoming temple events, special poojas, festivals, and other announcements.
+                </p>
+
+                <!-- Submitted Summary -->
+                <div class="bg-amber-50/70 border border-amber-200 rounded-xl p-5 text-left max-w-md mx-auto mb-8">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-amber-800 mb-3 flex items-center gap-2">
+                        <i class="fas fa-clipboard-check"></i> Submitted Summary
+                    </h4>
+                    <dl id="submitted-summary" class="space-y-2 text-sm"></dl>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a
+                        href="https://www.sdddevasthana.org"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#800000] hover:bg-[#600000] text-white font-bold py-3.5 px-8 rounded-full shadow-md hover:shadow-lg transition duration-300"
+                    >
+                        <i class="fas fa-home"></i>
+                        <span>Go to Home</span>
+                    </a>
+                    <button
+                        type="button"
+                        id="submit-another-btn"
+                        class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-amber-50 text-amber-800 font-semibold py-3.5 px-6 rounded-full border-2 border-amber-300 transition duration-300"
+                    >
+                        <i class="fas fa-user-plus"></i>
+                        <span>Submit Another</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-auto">
+        <div class="container mx-auto px-4 text-center">
+            <p class="font-semibold text-base">Shree Dattatreya Durgambika Devasthana</p>
+            <p class="text-gray-400 text-xs mt-1">
+                Shree Dattatreya Durgambika Marg, Subhash Nagar, Asalpha, Ghatkopar (West), Mumbai - 400084
+            </p>
+            <div class="flex justify-center space-x-5 mt-4">
+                <a href="https://www.facebook.com/sdddevasthana/" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="Facebook">
+                    <i class="fab fa-facebook-f text-lg"></i>
+                </a>
+                <a href="https://www.instagram.com/sdddevasthana/" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="Instagram">
+                    <i class="fab fa-instagram text-lg"></i>
+                </a>
+                <a href="https://www.youtube.com/@sdddevasthana" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="YouTube">
+                    <i class="fab fa-youtube text-lg"></i>
+                </a>
+                <a href="https://wa.me/917777078349" target="_blank" class="text-gray-400 hover:text-white transition duration-300" aria-label="WhatsApp">
+                    <i class="fab fa-whatsapp text-lg"></i>
+                </a>
+            </div>
+            <p class="text-gray-500 text-xs mt-4">&copy; Shree Dattatreya Durgambika Devasthana. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // =========================================================================
+        // IMPORTANT: Paste your deployed Google Apps Script Web App URL below.
+        // See google-apps-script.gs for the exact setup steps.
+        // Example: const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx.../exec';
+        // =========================================================================
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxrdxNlJ9kn59GuO9i5fPcGbjzeT7_ShOGTC8zU5TNpuU3Z8pSltFjc-45Gx7j0UoI9AQ/exec';
+
+        const form = document.getElementById('devotee-form');
+        const formCard = document.getElementById('form-card');
+        const successCard = document.getElementById('success-card');
+        const errorBanner = document.getElementById('error-banner');
+        const errorMessage = document.getElementById('error-message');
+        const submitBtn = document.getElementById('submit-btn');
+        const submitIcon = document.getElementById('submit-icon');
+        const submitText = document.getElementById('submit-text');
+        const submitAnotherBtn = document.getElementById('submit-another-btn');
+
+        const nameInput = document.getElementById('name');
+        const contactInput = document.getElementById('contactNo');
+        const whatsappInput = document.getElementById('whatsappNo');
+        const sameAsContact = document.getElementById('sameAsContact');
+        const addressInput = document.getElementById('address');
+        const emailInput = document.getElementById('email');
+        const dobInput = document.getElementById('dob');
+
+        // Prevent selecting future dates for Date of Birth
+        const today = new Date().toISOString().split('T')[0];
+        dobInput.setAttribute('max', today);
+
+        // Keep WhatsApp No. synced when "Same as Contact No." is checked
+        sameAsContact.addEventListener('change', () => {
+            if (sameAsContact.checked) {
+                whatsappInput.value = contactInput.value.trim();
+                whatsappInput.readOnly = true;
+                whatsappInput.classList.add('bg-gray-100');
+                clearFieldError('whatsappNo');
+            } else {
+                whatsappInput.readOnly = false;
+                whatsappInput.classList.remove('bg-gray-100');
+            }
+        });
+
+        contactInput.addEventListener('input', () => {
+            clearFieldError('contactNo');
+            if (sameAsContact.checked) {
+                whatsappInput.value = contactInput.value.trim();
+                clearFieldError('whatsappNo');
+            }
+        });
+
+        ['name', 'whatsappNo', 'email', 'dob'].forEach(fieldId => {
+            document.getElementById(fieldId).addEventListener('input', () => clearFieldError(fieldId));
+        });
+
+        function showFieldError(fieldId, message) {
+            const input = document.getElementById(fieldId);
+            const errorEl = document.getElementById(`${fieldId}-error`);
+            input.classList.add('invalid');
+            errorEl.textContent = message;
+            errorEl.classList.remove('hidden');
+        }
+
+        function clearFieldError(fieldId) {
+            const input = document.getElementById(fieldId);
+            const errorEl = document.getElementById(`${fieldId}-error`);
+            input.classList.remove('invalid');
+            errorEl.textContent = '';
+            errorEl.classList.add('hidden');
+        }
+
+        function clearAllErrors() {
+            ['name', 'contactNo', 'whatsappNo', 'email', 'dob'].forEach(clearFieldError);
+            errorBanner.classList.add('hidden');
+        }
+
+        function isValidPhone(value) {
+            const digits = value.replace(/\D/g, '');
+            return digits.length >= 10 && digits.length <= 15;
+        }
+
+        function isValidEmail(value) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+        }
+
+        function formatDisplayDate(isoDate) {
+            if (!isoDate) return '';
+            const parts = isoDate.split('-');
+            if (parts.length !== 3) return isoDate;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function setLoading(isLoading) {
+            submitBtn.disabled = isLoading;
+            if (isLoading) {
+                submitIcon.className = 'fas fa-spinner fa-spin';
+                submitText.textContent = 'Submitting...';
+            } else {
+                submitIcon.className = 'fas fa-paper-plane';
+                submitText.textContent = 'Submit Details';
+            }
+        }
+
+        function renderSummary(data) {
+            const summaryList = document.getElementById('submitted-summary');
+            summaryList.innerHTML = '';
+
+            const entries = [
+                { label: 'Name', value: data.name },
+                { label: 'Contact No.', value: data.contactNo },
+                { label: 'WhatsApp No.', value: data.whatsappNo },
+                { label: 'Address', value: data.address },
+                { label: 'Email', value: data.email },
+                { label: 'Date of Birth', value: formatDisplayDate(data.dob) }
+            ];
+
+            entries.forEach(({ label, value }) => {
+                if (!value) return;
+                const row = document.createElement('div');
+                row.className = 'flex justify-between gap-4 border-b border-amber-200/70 pb-1.5 last:border-b-0 last:pb-0';
+
+                const dt = document.createElement('dt');
+                dt.className = 'font-medium text-gray-600 shrink-0';
+                dt.textContent = label;
+
+                const dd = document.createElement('dd');
+                dd.className = 'text-gray-800 font-semibold text-right break-words';
+                dd.textContent = value;
+
+                row.appendChild(dt);
+                row.appendChild(dd);
+                summaryList.appendChild(row);
+            });
+
+            document.getElementById('thank-you-message').textContent = `Thank you, ${data.name}!`;
+        }
+
+        function validateForm(data) {
+            let isValid = true;
+            let firstInvalid = null;
+
+            if (!data.name) {
+                showFieldError('name', 'Please enter your full name.');
+                firstInvalid = firstInvalid || nameInput;
+                isValid = false;
+            }
+
+            if (!data.contactNo) {
+                showFieldError('contactNo', 'Please enter your contact number.');
+                firstInvalid = firstInvalid || contactInput;
+                isValid = false;
+            } else if (!isValidPhone(data.contactNo)) {
+                showFieldError('contactNo', 'Please enter a valid phone number (10 to 15 digits).');
+                firstInvalid = firstInvalid || contactInput;
+                isValid = false;
+            }
+
+            if (!data.whatsappNo) {
+                showFieldError('whatsappNo', 'Please enter your WhatsApp number.');
+                firstInvalid = firstInvalid || whatsappInput;
+                isValid = false;
+            } else if (!isValidPhone(data.whatsappNo)) {
+                showFieldError('whatsappNo', 'Please enter a valid WhatsApp number (10 to 15 digits).');
+                firstInvalid = firstInvalid || whatsappInput;
+                isValid = false;
+            }
+
+            if (data.email && !isValidEmail(data.email)) {
+                showFieldError('email', 'Please enter a valid email address.');
+                firstInvalid = firstInvalid || emailInput;
+                isValid = false;
+            }
+
+            if (data.dob && data.dob > today) {
+                showFieldError('dob', 'Date of birth cannot be in the future.');
+                firstInvalid = firstInvalid || dobInput;
+                isValid = false;
+            }
+
+            if (firstInvalid) {
+                firstInvalid.focus();
+            }
+
+            return isValid;
+        }
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            clearAllErrors();
+
+            const data = {
+                name: nameInput.value.trim(),
+                address: addressInput.value.trim(),
+                contactNo: contactInput.value.trim(),
+                whatsappNo: whatsappInput.value.trim(),
+                email: emailInput.value.trim(),
+                dob: dobInput.value.trim()
+            };
+
+            if (!validateForm(data)) {
+                return;
+            }
+
+            if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === 'YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL') {
+                errorMessage.textContent = 'Google Sheets Web App URL is not configured yet. Please deploy google-apps-script.gs and paste the Web App URL into GOOGLE_SCRIPT_URL inside devotees.html.';
+                errorBanner.classList.remove('hidden');
+                errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                return;
+            }
+
+            setLoading(true);
+
+            try {
+                const payload = new URLSearchParams(data);
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    body: payload
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server responded with status ${response.status}`);
+                }
+
+                const result = await response.json();
+                if (result.status !== 'success') {
+                    throw new Error(result.message || 'Submission failed. Please try again.');
+                }
+
+                renderSummary(data);
+                formCard.classList.add('hidden');
+                successCard.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } catch (err) {
+                errorMessage.textContent = err.message || 'Something went wrong while submitting your details. Please try again.';
+                errorBanner.classList.remove('hidden');
+                errorBanner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            } finally {
+                setLoading(false);
+            }
+        });
+
+        submitAnotherBtn.addEventListener('click', () => {
+            form.reset();
+            sameAsContact.checked = false;
+            whatsappInput.readOnly = false;
+            whatsappInput.classList.remove('bg-gray-100');
+            clearAllErrors();
+            successCard.classList.add('hidden');
+            formCard.classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            nameInput.focus();
+        });
+    </script>
+</body>
+</html>
